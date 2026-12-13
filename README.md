@@ -31,6 +31,8 @@ Live security red-teaming of a running app (`pre-ship-security-red-team`), live 
 npx skills add arm-pz/consistent-code-review --skill consistent-code-review
 ```
 
+Also on ClawHub: https://clawhub.ai/arm-pz/skills/consistent-code-review
+
 Or copy `skills/consistent-code-review/` into your agent's skills directory (`.claude/skills/`, `.agents/skills/`, `.cursor/skills/` or `.qoder/skills/`). With Claude Code plugins, `.claude-plugin/plugin.json` makes the repo installable as a plugin.
 
 ## Structure
