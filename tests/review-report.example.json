@@ -1,4 +1,5 @@
 {
+  "repository": "example/shop",
   "pr": 12,
   "head_sha": "0123456789abcdef0123456789abcdef01234567",
   "base_ref": "main",
@@ -12,7 +13,12 @@
       "file": "src/orders.py",
       "line": 42,
       "finding": "Refund total ignores partial refunds: the sum skips rows with status 'partial', so a second refund can exceed the charge.",
-      "suggested_fix": "Include 'partial' rows in the refunded total before comparing with the charge."
+      "suggested_fix": "Include 'partial' rows in the refunded total before comparing with the charge.",
+      "key": "refund-ignores-partial",
+      "evidence": {
+        "kind": "test",
+        "detail": "pytest tests/test_orders.py::test_partial_refund fails: expected 40, got 60."
+      }
     },
     {
       "id": "L1",
@@ -20,7 +26,11 @@
       "file": "src/orders.py",
       "line": null,
       "finding": "Two helpers named total(): the module-level one shadows the import.",
-      "suggested_fix": "Rename the local helper to refunded_total()."
+      "suggested_fix": "Rename the local helper to refunded_total().",
+      "evidence": {
+        "kind": "judgement",
+        "detail": "The local total() hides the imported one, so a later edit could call the wrong helper."
+      }
     }
   ],
   "inconclusive": [
